@@ -26,7 +26,16 @@ $( document ).ready(function() {
     $("#all-stick-positions").addClass("disabledbutton");
     // refresh the whole game
     $("#refresh").click(function () {
-        if(confirm("Are you sure to end this game?")) {
+        Swal.fire({
+            title: 'End Game?',
+            text: 'Are you sure you want to end this game?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, end it!'
+        }).then((result) => {
+            if(result.isConfirmed) {
             $("#all-stick-positions").addClass("disabledbutton");
             $("#dice").attr("disabled",false);
 
@@ -36,7 +45,8 @@ $( document ).ready(function() {
                 success: function(result){
                     location.reload();
                 }});
-        }
+            }
+        })
     });
 
     // roll the dice
@@ -80,11 +90,12 @@ $( document ).ready(function() {
 
                 // if wrong move or request
                 if (!moveResponse || !moveResponse.position) {
-                    if(result.search("Wrong") >= 0 || result.search("end") >= 0 || result.search("try") >= 0 || result.search("move") >= 0){
-                        alert(result);
-                    } else {
-                        alert(result);
-                    }
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Invalid Move',
+                        text: result,
+                        confirmButtonColor: '#3085d6'
+                    });
                     $("#all-stick-positions").removeClass("disabledbutton");
 
                 } else {

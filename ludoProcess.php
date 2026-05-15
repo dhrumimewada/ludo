@@ -2,12 +2,17 @@
 // main Ludo class
 require_once "LudoClass.php";
 
+// Skip execution during tests
+if (defined('TESTING_MODE') && TESTING_MODE) {
+    return;
+}
+
 $ludoObj = new LudoClass();
 
 // ajax api request capture
-$post = json_decode($_POST['data']);
+$post = isset($_POST['data']) ? json_decode($_POST['data']) : null;
 
-if (isset($post->action) && !empty($post->action)) {
+if ($post && isset($post->action) && !empty($post->action)) {
 
     $action = $post->action;
 

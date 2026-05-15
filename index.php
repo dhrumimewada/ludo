@@ -11,6 +11,7 @@ $ludoObj = new LudoClass();
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <title>Ludo ( by Dhrumi )</title>
     <link rel="stylesheet" type="text/css" href="css/style.css" />
     <meta http-equiv="Cache-Control" content="no-store" />    
